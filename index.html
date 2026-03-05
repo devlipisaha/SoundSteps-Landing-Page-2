@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoundSteps – Speech Practice at Home for Families</title>
+<meta name="description" content="SoundSteps helps parents practise speech sounds at home with their child — a calm, structured tool for families waiting for or alongside professional speech therapy support.">
+<meta name="keywords" content="speech therapy at home, children speech practice, speech development app, speech language support UK, early access speech app">
+<meta property="og:title" content="SoundSteps – Speech Practice at Home">
+<meta property="og:description" content="A simple tool helping families practise speech sounds at home while waiting for or alongside professional support.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.soundsteps.co.uk/">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<!-- Google Analytics placeholder -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+<style>
+/* ============================================================ TOKENS */
+:root {
+  --cream:#FAF6EF; --warm-white:#FDF9F4;
+  --terra:#C96B3F; --terra-l:#E8855A; --terra-p:#FEF0E9;
+  --sage:#5F8A66;  --sage-l:#9DC4A3;  --sage-p:#EDF5EE;
+  --blue:#4E78A0;  --blue-l:#85B0D3;  --blue-p:#E8F1F8;
+  --gold:#C9983A;  --gold-p:#FDF3E0;
+  --charcoal:#26231F; --mid:#635D58; --lt:#9C968F;
+  --border:#E5DDD4;
+  --sh-sm:0 2px 8px rgba(38,35,31,.06);
+  --sh-md:0 6px 32px rgba(38,35,31,.10);
+  --sh-lg:0 16px 56px rgba(38,35,31,.13);
+  --r-sm:10px; --r-md:18px; --r-lg:28px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal);overflow-x:hidden;line-height:1.65;-webkit-font-smoothing:antialiased}
+/* UTIL */
+.container{max-width:1200px;margin:0 auto}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:.71rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:100px;margin-bottom:18px}
+.chip.sage{background:var(--sage-p);color:var(--sage);border:1px solid #C4DFC8}
+.chip.terra{background:var(--terra-p);color:var(--terra);border:1px solid #F0C4AF}
+.chip.blue{background:var(--blue-p);color:var(--blue);border:1px solid #BDD4E8}
+.chip.gold{background:var(--gold-p);color:var(--gold);border:1px solid #EACF9A}
+.chip.dim{background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.1)}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.h2{font-family:'Lora',serif;font-size:clamp(1.9rem,3.2vw,2.85rem);font-weight:700;line-height:1.14;letter-spacing:-.025em;margin-bottom:16px}
+.h2 em{font-style:italic;color:var(--terra)}
+.h2.w{color:#fff}.h2.w em{color:var(--terra-l)}
+.desc{font-size:1.04rem;font-weight:300;color:var(--mid);line-height:1.76;max-width:580px}
+.desc.w{color:rgba(255,255,255,.6)}
+.pill{background:var(--terra);color:#fff;border:none;padding:10px 24px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.875rem;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;text-decoration:none;display:inline-block}
+.pill:hover{background:var(--terra-l);transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,107,63,.28)}
+.pill.lg{padding:15px 34px;font-size:1rem}
+/* REVEAL */
+.rev{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.rev.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+/* ============================================================ NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:15px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,246,239,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Lora',serif;font-weight:700;font-size:1.32rem;letter-spacing:-.02em;color:var(--charcoal);text-decoration:none}
+.nav-logo span{color:var(--terra)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:.875rem;font-weight:500;color:var(--mid);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--charcoal)}
+/* ============================================================ HERO */
+.hero-bg{background:var(--cream);padding:0 48px}
+.hero{min-height:100vh;padding:112px 0 80px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;max-width:1200px;margin:0 auto}
+.hero-title{font-family:'Lora',serif;font-size:clamp(2.8rem,4.6vw,3.9rem);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--charcoal);margin-bottom:20px}
+.hero-title em{font-style:italic;color:var(--terra)}
+.hero-desc{font-size:1.08rem;font-weight:300;color:var(--mid);line-height:1.72;max-width:460px;margin-bottom:34px}
+.cta-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.micro{font-size:.77rem;color:var(--lt)}
+/* MOCK CARD */
+.hero-vis{display:flex;justify-content:center;align-items:center;position:relative}
+.mock{background:#fff;border-radius:var(--r-lg);padding:34px 30px 28px;box-shadow:var(--sh-lg);width:100%;max-width:390px;position:relative}
+.waves{display:flex;gap:4px;align-items:center;justify-content:center;height:54px;margin-bottom:22px}
+.wb{width:5px;border-radius:3px;background:var(--terra);animation:wa 1.5s ease-in-out infinite}
+.wb:nth-child(1){height:16px;animation-delay:0s}
+.wb:nth-child(2){height:30px;animation-delay:.1s}
+.wb:nth-child(3){height:46px;animation-delay:.2s;background:var(--sage)}
+.wb:nth-child(4){height:38px;animation-delay:.3s}
+.wb:nth-child(5){height:52px;animation-delay:.4s;background:var(--blue)}
+.wb:nth-child(6){height:42px;animation-delay:.5s}
+.wb:nth-child(7){height:34px;animation-delay:.6s;background:var(--gold)}
+.wb:nth-child(8){height:50px;animation-delay:.7s;background:var(--terra)}
+.wb:nth-child(9){height:28px;animation-delay:.8s;background:var(--sage)}
+.wb:nth-child(10){height:14px;animation-delay:.9s}
+@keyframes wa{0%,100%{transform:scaleY(.5);opacity:.5}50%{transform:scaleY(1);opacity:1}}
+.mock-lbl{font-size:.69rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--lt);text-align:center;margin-bottom:5px}
+.mock-word{font-family:'Lora',serif;font-size:1.95rem;font-weight:700;text-align:center;letter-spacing:-.02em}
+.mock-ph{text-align:center;font-size:.83rem;color:var(--terra);font-style:italic;margin-bottom:16px}
+.pips{display:flex;gap:6px;margin-bottom:16px}
+.pip{flex:1;height:5px;border-radius:3px;background:var(--border)}
+.pip.d{background:var(--sage)}.pip.a{background:var(--terra)}
+.mock-btns{display:flex;gap:9px}
+.mbtn{flex:1;padding:11px;border-radius:var(--r-sm);border:none;font-family:'DM Sans',sans-serif;font-size:.83rem;font-weight:600;cursor:pointer}
+.mbtn.skip{background:var(--border);color:var(--mid)}
+.mbtn.good{background:var(--terra);color:#fff}
+.fbadge{position:absolute;background:#fff;border-radius:13px;padding:7px 13px;box-shadow:0 4px 18px rgba(38,35,31,.12);font-size:.76rem;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.fb-str{top:-13px;right:-13px;color:var(--gold)}
+.fb-done{bottom:-13px;left:-13px;color:var(--sage)}
+.fb-ck{width:17px;height:17px;background:var(--sage);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.62rem}
+/* ============================================================ CHALLENGE */
+.challenge{background:var(--charcoal);padding:96px 48px}
+.ch-inner{max-width:1200px;margin:0 auto}
+.ch-top{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-bottom:0}
+.ch-body{font-size:1.02rem;font-weight:300;color:rgba(255,255,255,.6);line-height:1.75;max-width:520px}
+.ch-body p{margin-bottom:13px}
+.ch-callout{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-left:3px solid var(--terra-l);border-radius:0 var(--r-md) var(--r-md) 0;padding:22px 26px;margin-top:26px}
+.ch-callout p{font-family:'Lora',serif;font-style:italic;font-size:1.03rem;color:rgba(255,255,255,.78);margin:0;line-height:1.6}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);padding:26px 22px;transition:background .2s;position:relative;overflow:hidden}
+.sc:hover{background:rgba(255,255,255,.07)}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.sc1::before{background:var(--terra-l)}.sc2::before{background:var(--sage-l)}
+.sc3::before{background:var(--blue-l)}.sc4::before{background:var(--gold)}
+.stat-n{font-family:'Lora',serif;font-size:2.3rem;font-weight:700;line-height:1;margin-bottom:9px}
+.sc1 .stat-n{color:var(--terra-l)}.sc2 .stat-n{color:var(--sage-l)}
+.sc3 .stat-n{color:var(--blue-l)}.sc4 .stat-n{color:var(--gold)}
+.stat-t{font-size:.86rem;color:rgba(255,255,255,.66);line-height:1.5}
+.stat-s{font-size:.67rem;color:rgba(255,255,255,.27);font-style:italic;margin-top:9px}
+/* ============================================================ SOLUTION */
+.solution{background:var(--warm-white);padding:96px 48px}
+.sol-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.feats{display:flex;flex-direction:column;gap:20px;margin-top:34px}
+.feat{display:flex;gap:15px;align-items:flex-start;padding:19px;background:#fff;border-radius:var(--r-md);border:1px solid var(--border);transition:box-shadow .2s}
+.feat:hover{box-shadow:var(--sh-md)}
+.fi{width:44px;height:44px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+.fi.t{background:var(--terra-p)}.fi.s{background:var(--sage-p)}.fi.b{background:var(--blue-p)}.fi.g{background:var(--gold-p)}
+.feat h4{font-weight:600;font-size:.93rem;margin-bottom:4px}
+.feat p{font-size:.84rem;color:var(--mid);line-height:1.55}
+/* Triple screens */
+.screens{position:relative;height:490px;display:flex;align-items:center;justify-content:center}
+.asc{background:#fff;border-radius:21px;box-shadow:var(--sh-md);overflow:hidden;position:absolute}
+.asc-main{width:245px;padding:21px 17px;z-index:2;left:50%;transform:translateX(-50%)}
+.asc-l{width:184px;padding:15px 13px;z-index:1;left:0;top:38px;transform:rotate(-5deg);opacity:.73}
+.asc-r{width:184px;padding:15px 13px;z-index:1;right:0;bottom:38px;transform:rotate(5deg);opacity:.73}
+.sc-hd{display:flex;align-items:center;gap:8px;margin-bottom:13px}
+.sc-av{width:31px;height:31px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.av-o{background:var(--terra-p)}.av-g{background:var(--sage-p)}.av-b{background:var(--blue-p)}
+.sc-ht strong{display:block;font-size:.8rem;color:var(--charcoal)}
+.sc-ht span{font-size:.7rem;color:var(--lt)}
+.mini-w{display:flex;gap:3px;align-items:center;justify-content:center;height:27px;margin-bottom:9px}
+.mw{width:4px;border-radius:2px;animation:wa 1.5s ease-in-out infinite}
+.mw:nth-child(1){height:9px;background:var(--sage);animation-delay:0s}
+.mw:nth-child(2){height:17px;background:var(--terra);animation-delay:.1s}
+.mw:nth-child(3){height:25px;background:var(--sage);animation-delay:.2s}
+.mw:nth-child(4){height:19px;background:var(--blue);animation-delay:.3s}
+.mw:nth-child(5){height:13px;background:var(--sage);animation-delay:.4s}
+.sc-em{text-align:center;font-size:2.5rem;margin-bottom:7px}
+.sc-wd{font-family:'Lora',serif;font-size:1.65rem;font-weight:700;text-align:center;letter-spacing:-.02em}
+.sc-ph{text-align:center;font-size:.73rem;color:var(--terra);font-style:italic;margin-bottom:11px}
+.sc-pips{display:flex;gap:5px;margin-bottom:11px}
+.sc-btns{display:flex;gap:7px}
+.sc-btn{flex:1;padding:8px 5px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:600;cursor:pointer}
+.sc-btn.ag{background:#F4F4F4;color:var(--mid)}.sc-btn.wd{background:var(--sage);color:#fff}
+.sc-prog{margin-top:13px}
+.sc-pl{display:flex;justify-content:space-between;font-size:.7rem;color:var(--lt);margin-bottom:4px}
+.sc-po{height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.sc-pi{height:100%;background:var(--sage);border-radius:3px}
+.sw-em{text-align:center;font-size:1.75rem;margin-bottom:6px}
+.sw-wd{font-family:'Lora',serif;font-size:1.28rem;font-weight:700;text-align:center;margin:5px 0 2px}
+.sw-ph{text-align:center;font-size:.67rem;color:var(--terra);font-style:italic;margin-bottom:6px}
+.sw-chip{display:block;text-align:center;padding:4px 8px;border-radius:100px;font-size:.67rem;font-weight:700}
+.swc-d{background:var(--sage-p);color:var(--sage)}.swc-n{background:var(--terra-p);color:var(--terra)}
+/* ============================================================ HOW */
+.how{background:var(--cream);padding:96px 48px}
+.how-inner{max-width:1200px;margin:0 auto}
+.how-hd{max-width:560px;margin-bottom:56px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
+.steps::before{content:'';position:absolute;top:36px;left:7%;right:7%;height:1px;background:linear-gradient(90deg,transparent,var(--border) 15%,var(--border) 85%,transparent)}
+.step{background:#fff;border-radius:var(--r-md);padding:26px 18px 22px;text-align:center;border:1px solid var(--border);transition:transform .2s,box-shadow .2s;position:relative}
+.step:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.snum{width:50px;height:50px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:1.25rem;font-weight:700;position:relative;z-index:1}
+.n1{background:var(--terra-p);color:var(--terra)}.n2{background:var(--sage-p);color:var(--sage)}
+.n3{background:var(--blue-p);color:var(--blue)}.n4{background:var(--gold-p);color:var(--gold)}
+.n5{background:#F3EFF8;color:#7C5CBF}
+.step-ic{font-size:1.75rem;margin-bottom:11px;display:block}
+.step h3{font-weight:700;font-size:.88rem;margin-bottom:5px;color:var(--charcoal)}
+.step p{font-size:.78rem;color:var(--mid);line-height:1.55}
+/* ============================================================ FOUNDER */
+.founder{background:#F4EDE2;padding:96px 48px;position:relative;overflow:hidden}
+.founder::before{content:'"';position:absolute;top:-50px;left:14px;font-family:'Lora',serif;font-size:20rem;color:rgba(201,107,63,.055);line-height:1;pointer-events:none}
+.founder-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:80px;align-items:start}
+.founder-aside{position:sticky;top:96px}
+.medallion{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--terra),var(--gold));display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin-bottom:18px;box-shadow:0 8px 28px rgba(201,107,63,.22)}
+.f-name{font-family:'Lora',serif;font-size:1.18rem;font-weight:700;margin-bottom:3px}
+.f-role{font-size:.84rem;color:var(--mid);margin-bottom:20px}
+.f-facts{display:flex;flex-direction:column;gap:8px}
+.ff{background:#fff;border:1px solid var(--border);padding:8px 13px;border-radius:9px;font-size:.78rem;color:var(--mid);display:flex;align-items:center;gap:8px}
+.founder-story h2{font-family:'Lora',serif;font-size:clamp(1.65rem,2.8vw,2.35rem);font-weight:700;line-height:1.17;letter-spacing:-.025em;margin-bottom:26px;color:var(--charcoal)}
+.founder-story h2 em{font-style:italic;color:var(--terra)}
+.founder-story p{font-size:1rem;font-weight:300;color:var(--mid);line-height:1.82;margin-bottom:17px}
+.founder-story p strong{color:var(--charcoal);font-weight:500}
+.founder-story blockquote{border-left:3px solid var(--terra);padding:17px 22px;margin:28px 0;background:rgba(201,107,63,.05);border-radius:0 11px 11px 0}
+.founder-story blockquote p{font-family:'Lora',serif;font-style:italic;font-size:1.03rem;color:var(--charcoal);margin:0}
+/* ============================================================ MISSION */
+.mission{background:var(--charcoal);padding:96px 48px}
+.mis-in{max-width:1200px;margin:0 auto}
+.mis-grid{display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:center;margin-top:50px}
+.mis-vals{display:flex;flex-direction:column;gap:18px}
+.mv{display:flex;gap:15px;align-items:flex-start;padding:21px 19px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);transition:background .2s}
+.mv:hover{background:rgba(255,255,255,.08)}
+.mvi{width:42px;height:42px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.mvi.t{background:rgba(232,133,90,.15)}.mvi.s{background:rgba(157,196,163,.15)}.mvi.b{background:rgba(133,176,211,.15)}
+.mv h4{font-weight:600;font-size:.93rem;color:#fff;margin-bottom:4px}
+.mv p{font-size:.83rem;color:rgba(255,255,255,.58);line-height:1.54}
+.mis-q{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--r-lg);padding:38px 34px}
+.mq-mk{font-family:'Lora',serif;font-size:4.5rem;line-height:.7;color:rgba(232,133,90,.18);margin-bottom:10px}
+.mq-tx{font-family:'Lora',serif;font-style:italic;font-size:1.2rem;line-height:1.64;color:rgba(255,255,255,.83);margin-bottom:22px}
+.mq-sub{font-size:.82rem;color:rgba(255,255,255,.38)}
+.mis-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.mst{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-sm);padding:16px}
+.mst-n{font-family:'Lora',serif;font-size:1.5rem;font-weight:700;color:var(--terra-l);margin-bottom:4px}
+.mst-t{font-size:.76rem;color:rgba(255,255,255,.52);line-height:1.4}
+/* ============================================================ SIGNUP */
+.signup{background:var(--warm-white);padding:96px 48px 80px}
+.su-in{max-width:1200px;margin:0 auto}
+.su-top{text-align:center;margin-bottom:48px}
+.su-top .h2{margin-bottom:14px}
+.su-top .desc{margin:0 auto}
+.su-bens{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.sb{display:flex;align-items:center;gap:9px;font-size:.875rem;color:var(--mid);background:#fff;border:1px solid var(--border);padding:8px 17px;border-radius:100px;box-shadow:var(--sh-sm)}
+.sbd{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sbd.t{background:var(--terra)}.sbd.s{background:var(--sage)}.sbd.b{background:var(--blue)}
+.su-layout{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.su-info h3{font-family:'Lora',serif;font-size:1.45rem;font-weight:700;margin-bottom:13px;line-height:1.2}
+.su-info p{font-size:.95rem;color:var(--mid);line-height:1.72;font-weight:300;margin-bottom:26px}
+.trust-list{display:flex;flex-direction:column;gap:9px}
+.tl{display:flex;align-items:center;gap:10px;font-size:.84rem;color:var(--mid)}
+.tck{width:21px;height:21px;border-radius:50%;background:var(--sage-p);border:1px solid var(--sage-l);display:flex;align-items:center;justify-content:center;font-size:.68rem;color:var(--sage);flex-shrink:0}
+/* FORM */
+.fcard{background:#fff;border-radius:var(--r-lg);padding:34px 30px;box-shadow:var(--sh-md);border:1px solid var(--border)}
+.tpill{display:inline-flex;align-items:center;gap:6px;background:var(--sage-p);border:1px solid var(--sage-l);color:var(--sage);font-size:.73rem;font-weight:700;padding:5px 13px;border-radius:100px;margin-bottom:22px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fg{margin-bottom:13px}
+.fg label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--lt);margin-bottom:5px}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:11px 15px;font-family:'DM Sans',sans-serif;font-size:.93rem;color:var(--charcoal);outline:none;transition:border-color .2s,box-shadow .2s;appearance:none}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--lt)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(201,107,63,.1)}
+.fg textarea{resize:vertical;min-height:78px}
+.fg select{cursor:pointer}
+.rg{display:flex;flex-direction:column;gap:7px}
+.ri{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:var(--r-sm);border:1.5px solid var(--border);cursor:pointer;transition:border-color .15s,background .15s;font-size:.88rem;color:var(--mid)}
+.ri:has(input:checked){border-color:var(--terra);background:var(--terra-p);color:var(--charcoal)}
+.ri input{accent-color:var(--terra)}
+.ci{display:flex;align-items:center;gap:9px;font-size:.86rem;color:var(--mid);cursor:pointer;padding:8px 13px;border-radius:var(--r-sm);border:1.5px solid var(--border);margin-bottom:7px;transition:border-color .15s,background .15s}
+.ci:has(input:checked){border-color:var(--sage);background:var(--sage-p);color:var(--charcoal)}
+.ci input{accent-color:var(--sage)}
+.div{height:1px;background:var(--border);margin:18px 0}
+.sub-btn{width:100%;background:var(--terra);color:#fff;border:none;padding:15px;border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-weight:700;font-size:.98rem;cursor:pointer;transition:all .2s;margin-top:5px}
+.sub-btn:hover{background:var(--terra-l);transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,107,63,.3)}
+.fnote{font-size:.73rem;color:var(--lt);text-align:center;margin-top:12px}
+.fnote a{color:var(--lt)}
+.success{display:none;text-align:center;padding:22px 0}
+.success .si{font-size:3.3rem;margin-bottom:14px}
+.success h3{font-family:'Lora',serif;font-size:1.55rem;color:var(--charcoal);margin-bottom:7px}
+.success p{font-size:.93rem;color:var(--mid);line-height:1.6}
+/* ============================================================ FOOTER */
+footer{background:#1C1A17;padding:52px 48px 34px;color:rgba(255,255,255,.42)}
+.ft-in{max-width:1200px;margin:0 auto}
+.ft-top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:44px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:26px}
+.ft-logo{font-family:'Lora',serif;font-size:1.25rem;font-weight:700;color:rgba(255,255,255,.78);margin-bottom:11px}
+.ft-logo span{color:var(--terra-l)}
+.ft-brand p{font-size:.84rem;line-height:1.65}
+.priv{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:100px;padding:6px 13px;font-size:.72rem;margin-top:8px}
+.ft-col h4{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:rgba(255,255,255,.45);margin-bottom:13px}
+.ft-col a,.ft-col p{font-size:.85rem;color:rgba(255,255,255,.38);text-decoration:none;display:block;margin-bottom:7px;transition:color .15s}
+.ft-col a:hover{color:rgba(255,255,255,.65)}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:.76rem}
+.ft-bot a{color:rgba(255,255,255,.28);text-decoration:none}
+.ft-bot a:hover{color:rgba(255,255,255,.6)}
+/* ============================================================ RESPONSIVE */
+@media(max-width:1024px){.steps{grid-template-columns:repeat(3,1fr)}.steps::before{display:none}}
+@media(max-width:900px){
+  nav{padding:13px 22px}.nav-links{display:none}
+  .hero-bg,.challenge,.solution,.how,.founder,.mission,.signup{padding-left:22px;padding-right:22px}
+  footer{padding:44px 22px 26px}
+  .hero{grid-template-columns:1fr;padding:100px 0 52px;gap:44px}
+  .hero-vis{order:-1}
+  .ch-top,.sol-inner,.mis-grid,.su-layout,.ft-top{grid-template-columns:1fr}
+  .ch-top,.sol-inner{gap:44px}
+  .screens{height:330px}.asc-l,.asc-r{display:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .founder-in{grid-template-columns:1fr}
+  .founder-aside{position:static;display:flex;gap:22px}
+  .ft-top{gap:28px}
+}
+@media(max-width:560px){
+  .steps{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr}
+  .mis-row{grid-template-columns:1fr}.su-bens{flex-direction:column;align-items:center}
+  .frow{grid-template-columns:1fr}.ft-bot{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav role="banner">
+  <a href="#" class="nav-logo">Sound<span>Steps</span></a>
+  <div class="nav-links">
+    <a href="#challenge">The Challenge</a>
+    <a href="#how">How It Works</a>
+    <a href="#founder">Our Story</a>
+    <a href="#mission">Our Mission</a>
+  </div>
+  <a href="#signup" class="pill">Get Early Access</a>
+</nav>
+
+<!-- ======================================================
+     1. HERO
+     ====================================================== -->
+<div class="hero-bg">
+  <div class="hero">
+    <div>
+      <div class="chip sage"><span class="dot"></span>Early Access Now Open</div>
+      <h1 class="hero-title">Helping families practise speech at <em>home</em></h1>
+      <p class="hero-desc">SoundSteps gives parents a calm, structured way to practise speech sounds with their child every day — whether you're on a waiting list or working alongside a speech therapist.</p>
+      <div class="cta-row">
+        <a href="#signup" class="pill lg">Join Early Access →</a>
+        <span class="micro">Free · No commitment · Help shape the app</span>
+      </div>
+    </div>
+    <div class="hero-vis rev">
+      <div class="mock">
+        <div class="fbadge fb-str">🔥 5 day streak!</div>
+        <div class="waves">
+          <div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div>
+          <div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div>
+        </div>
+        <div class="mock-lbl" id="mock-lbl">Today's sound: "TH"</div>
+        <div class="mock-word" id="mock-word">Thunder</div>
+        <div class="mock-ph" id="mock-ph">/ˈθʌn.də/</div>
+        <div class="pips" id="mock-pips">
+          <div class="pip d"></div><div class="pip d"></div>
+          <div class="pip a"></div><div class="pip"></div><div class="pip"></div>
+        </div>
+        <div class="mock-btns">
+          <button class="mbtn skip" onclick="mockTryAgain()">Try again</button>
+          <button class="mbtn good" onclick="mockWellDone()">Well done! ✓</button>
+        </div>
+        <div class="fbadge fb-done" id="mock-badge"><span class="fb-ck">✓</span> <span id="mock-badge-txt">Word 3 of 5</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     2. THE CHALLENGE
+     ====================================================== -->
+<section class="challenge" id="challenge" aria-labelledby="ch-h">
+  <div class="ch-inner">
+    <div class="ch-top">
+      <div>
+        <div class="chip dim">The challenge parents face</div>
+        <h2 class="h2 w" id="ch-h">More children need speech support than ever — and <em>families are waiting</em></h2>
+        <div class="ch-body">
+          <p>Thousands of families across the UK face long NHS waiting lists, cancelled appointments, and weeks — sometimes months — with no structured guidance on how to support their child at home.</p>
+          <p>Parents want to help. But without the right tools, daily home practice can be difficult to structure and hard to sustain.</p>
+        </div>
+        <div class="ch-callout rev">
+          <p>"Families can spend long periods unsure how best to help their child practise at home — and early, consistent support can make a significant difference to outcomes."</p>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="sc sc1 rev d1">
+          <div class="stat-n">1 in 10</div>
+          <div class="stat-t">children experience long-term speech, language and communication needs in the UK</div>
+          <div class="stat-s">Speech and Language UK</div>
+        </div>
+        <div class="sc sc2 rev d2">
+          <div class="stat-n">6×</div>
+          <div class="stat-t">more likely to struggle with reading at age 11 if speech difficulties are present at age five</div>
+          <div class="stat-s">Department for Education</div>
+        </div>
+        <div class="sc sc3 rev d3">
+          <div class="stat-n">81%</div>
+          <div class="stat-t">of children with emotional and behavioural disorders also have significant language difficulties</div>
+          <div class="stat-s">Speech and Language UK</div>
+        </div>
+        <div class="sc sc4 rev d4">
+          <div class="stat-n">Early</div>
+          <div class="stat-t">language development is one of the strongest predictors of later academic success</div>
+          <div class="stat-s">Education Endowment Foundation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     3. OUR SOLUTION
+     ====================================================== -->
+<section class="solution" aria-labelledby="sol-h">
+  <div class="sol-inner container">
+    <div>
+      <div class="chip terra">Our approach</div>
+      <h2 class="h2" id="sol-h">Structured practice, made <em>simple</em> for families</h2>
+      <p class="desc">SoundSteps is a practical home practice companion — not a replacement for professional support. It helps parents feel confident and consistent in helping their child every single day.</p>
+      <div class="feats">
+        <div class="feat rev">
+          <div class="fi t">🎯</div>
+          <div><h4>Sound-targeted daily sessions</h4><p>Activities focused on the specific sounds your child finds challenging, with age-appropriate words and pictures.</p></div>
+        </div>
+        <div class="feat rev d1">
+          <div class="fi s">📈</div>
+          <div><h4>Simple progress tracking</h4><p>See which sounds are improving over time. Celebrate wins together and share progress with your speech therapist.</p></div>
+        </div>
+        <div class="feat rev d2">
+          <div class="fi b">👩‍⚕️</div>
+          <div><h4>Informed by speech therapy principles</h4><p>SoundSteps is being developed in consultation with speech and language professionals to ensure every activity is evidence-grounded.</p></div>
+        </div>
+        <div class="feat rev d3">
+          <div class="fi g">⏱️</div>
+          <div><h4>Five to ten minutes a day</h4><p>Short, focused sessions that fit into daily routines — at breakfast, in the car, or before bed.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="screens rev">
+      <!-- Left: yesterday -->
+      <div class="asc asc-l">
+        <div class="sc-hd">
+          <div class="sc-av av-g">🌿</div>
+          <div class="sc-ht"><strong>Yesterday</strong><span>S sounds</span></div>
+        </div>
+        <div class="sw-em">🐍</div>
+        <div class="sw-wd">Snake</div>
+        <div class="sw-ph">/sneɪk/</div>
+        <span class="sw-chip swc-d">✓ Completed</span>
+      </div>
+      <!-- Main: today -->
+      <div class="asc asc-main">
+        <div class="sc-hd">
+          <div class="sc-av av-o">🌟</div>
+          <div class="sc-ht"><strong>Today's Practice</strong><span>S sounds · 5 words</span></div>
+        </div>
+        <div class="mini-w"><div class="mw"></div><div class="mw"></div><div class="mw"></div><div class="mw"></div><div class="mw"></div></div>
+        <div class="sc-em">☀️</div>
+        <div class="sc-wd">Sunshine</div>
+        <div class="sc-ph">/ˈsʌn.ʃaɪn/</div>
+        <div class="sc-pips">
+          <div class="pip d"></div><div class="pip d"></div>
+          <div class="pip a"></div><div class="pip"></div><div class="pip"></div>
+        </div>
+        <div class="sc-btns">
+          <button class="sc-btn ag">Try again</button>
+          <button class="sc-btn wd">Well done!</button>
+        </div>
+        <div class="sc-prog">
+          <div class="sc-pl"><span>This week</span><span style="color:var(--sage)">3 of 5 days ✓</span></div>
+          <div class="sc-po"><div class="sc-pi" style="width:60%"></div></div>
+        </div>
+      </div>
+      <!-- Right: up next -->
+      <div class="asc asc-r">
+        <div class="sc-hd">
+          <div class="sc-av av-b">💧</div>
+          <div class="sc-ht"><strong>Up Next</strong><span>TH sounds</span></div>
+        </div>
+        <div class="sw-em">3️⃣</div>
+        <div class="sw-wd">Three</div>
+        <div class="sw-ph">/θriː/</div>
+        <span class="sw-chip swc-n">Starting tomorrow →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     4. HOW IT WORKS
+     ====================================================== -->
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="how-inner container">
+    <div class="how-hd">
+      <div class="chip blue">How it works</div>
+      <h2 class="h2" id="how-h">Five simple steps to confident home practice</h2>
+      <p class="desc">Each session follows the same gentle, repeatable structure — so your child always knows what to expect.</p>
+    </div>
+    <div class="steps">
+      <div class="step rev">
+        <div class="snum n1">1</div>
+        <span class="step-ic">🔊</span>
+        <h3>Listen to the sound</h3>
+        <p>The app plays a clear audio example of the target sound so both parent and child know exactly what they're aiming for.</p>
+      </div>
+      <div class="step rev d1">
+        <div class="snum n2">2</div>
+        <span class="step-ic">🗣️</span>
+        <h3>Child repeats the sound</h3>
+        <p>Your child attempts the word or sound at their own pace — no pressure, no timer, just gentle and encouraging repetition.</p>
+      </div>
+      <div class="step rev d2">
+        <div class="snum n3">3</div>
+        <span class="step-ic">🤝</span>
+        <h3>Parent encourages</h3>
+        <p>You mark how it went — well done, or try again. Simple prompts guide you so you always know what to say and how to respond.</p>
+      </div>
+      <div class="step rev d3">
+        <div class="snum n4">4</div>
+        <span class="step-ic">💾</span>
+        <h3>Recordings saved</h3>
+        <p>Optional recordings are saved so you can hear progress over time and share examples with your child's speech therapist at appointments.</p>
+      </div>
+      <div class="step rev d4">
+        <div class="snum n5">5</div>
+        <span class="step-ic">🌱</span>
+        <h3>Gentle progress suggestions</h3>
+        <p>SoundSteps tracks patterns and gently suggests when to move on, repeat, or revisit a sound based on how sessions are going.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     5. FOUNDER STORY
+     ====================================================== -->
+<section class="founder" id="founder" aria-labelledby="found-h">
+  <div class="founder-in container">
+    <div class="founder-aside">
+      <div class="medallion">👨‍👩‍👦</div>
+      <div class="f-name">Our Family</div>
+      <div class="f-role">Founders of SoundSteps</div>
+      <div class="f-facts">
+        <div class="ff">❤️&nbsp; Built by parents, for parents</div>
+        <div class="ff">🗣️&nbsp; Two children with speech challenges</div>
+        <div class="ff">🏥&nbsp; Lived experience of NHS waiting lists</div>
+        <div class="ff">🔍&nbsp; A real need — not a product idea</div>
+      </div>
+    </div>
+    <div class="founder-story rev">
+      <h2 id="found-h">Why we're building <em>SoundSteps</em></h2>
+      <p>SoundSteps began from our own family's experience.</p>
+      <p>Our eldest child <strong>struggled with speech development</strong>. When he started nursery, many people found it difficult to understand him. Over time, his closest friends learned to interpret what he was saying — sometimes even helping teachers understand him at school.</p>
+      <p>Although he received some early support, speech development has remained something we continue to work on even now.</p>
+      <blockquote>
+        <p>Our younger child is now facing similar challenges, but accessing support has become even more difficult. Waiting lists are longer, appointments are often cancelled or rearranged, and families can spend long periods unsure how best to help their child practise at home.</p>
+      </blockquote>
+      <p>This experience led us to start building SoundSteps — a simple tool designed to help families <strong>practise speech sounds regularly at home</strong> while waiting for or alongside professional support.</p>
+      <p>We're not building a replacement for speech therapists. We're building a way for families like ours to make the most of every day in between.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     6. OUR MISSION
+     ====================================================== -->
+<section class="mission" id="mission" aria-labelledby="mis-h">
+  <div class="mis-in container">
+    <div class="chip dim">Our mission</div>
+    <h2 class="h2 w" id="mis-h">No family should feel <em>lost</em> between appointments</h2>
+    <div class="mis-grid">
+      <div class="mis-vals">
+        <div class="mv rev">
+          <div class="mvi t">🏠</div>
+          <div>
+            <h4>Empowering home practice</h4>
+            <p>Parents are powerful allies in speech development. SoundSteps gives them the tools and confidence to practise effectively at home, every day.</p>
+          </div>
+        </div>
+        <div class="mv rev d1">
+          <div class="mvi s">🤝</div>
+          <div>
+            <h4>Complementing professional support</h4>
+            <p>SoundSteps works alongside speech therapists — not instead of them. Early families will help us build tools that bridge the gap between clinic and home.</p>
+          </div>
+        </div>
+        <div class="mv rev d2">
+          <div class="mvi b">👥</div>
+          <div>
+            <h4>Shaped by the families who use it</h4>
+            <p>Early access members will directly influence the product. Their feedback and lived experience will shape every feature we build going forward.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mis-q rev d1">
+        <div class="mq-mk">"</div>
+        <p class="mq-tx">We started building SoundSteps because we couldn't find the tool we needed ourselves. Now we want to make sure it becomes the tool thousands of other families need too.</p>
+        <div class="mq-sub">— The SoundSteps founding team</div>
+        <div class="mis-row">
+          <div class="mst"><div class="mst-n">Free</div><div class="mst-t">Early access — no cost to join</div></div>
+          <div class="mst"><div class="mst-n">UK-based</div><div class="mst-t">Built with the NHS context in mind</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     7. EARLY ACCESS SIGNUP
+     ====================================================== -->
+<section class="signup" id="signup" aria-labelledby="su-h">
+  <div class="su-in container">
+    <div class="su-top">
+      <div class="chip terra">Early Access</div>
+      <h2 class="h2" id="su-h">Join families helping shape <em>SoundSteps</em></h2>
+      <p class="desc">Be among the first to use SoundSteps. Your feedback will directly influence the product and help us support thousands of families across the UK.</p>
+    </div>
+
+    <!-- Benefits strip above form -->
+    <div class="su-bens">
+      <div class="sb"><div class="sbd t"></div>Help shape the future of SoundSteps</div>
+      <div class="sb"><div class="sbd s"></div>Support your child's speech practice at home</div>
+      <div class="sb"><div class="sbd b"></div>Join parents finding practical ways to help</div>
+    </div>
+
+    <div class="su-layout">
+      <!-- Info col -->
+      <div class="su-info">
+        <h3>Early access group forming now</h3>
+        <p>We're looking for families in the early stages of supporting their child's speech development. Whether you're on a waiting list, receiving support, or navigating this independently — your experience matters and your voice will shape SoundSteps.</p>
+        <div class="trust-list">
+          <div class="tl"><div class="tck">✓</div> Free to join — no credit card required</div>
+          <div class="tl"><div class="tck">✓</div> Your data is handled securely and never sold</div>
+          <div class="tl"><div class="tck">✓</div> Unsubscribe at any time — no obligation</div>
+          <div class="tl"><div class="tck">✓</div> Parents helping build the future of SoundSteps</div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="fcard">
+        <div class="tpill">👨‍👩‍👧 Parents helping build SoundSteps</div>
+        <div id="main-form">
+
+          <!-- Name + Email -->
+          <div class="frow">
+            <div class="fg">
+              <label for="f-name">Parent / Carer name *</label>
+              <input type="text" id="f-name" placeholder="e.g. Sarah" required />
+            </div>
+            <div class="fg">
+              <label for="f-email">Email address *</label>
+              <input type="email" id="f-email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <!-- Location + Heard from -->
+          <div class="frow">
+            <div class="fg">
+              <label for="f-loc">Location (town / county)</label>
+              <input type="text" id="f-loc" placeholder="e.g. Manchester" />
+            </div>
+            <div class="fg">
+              <label for="f-heard">How did you hear about us?</label>
+              <select id="f-heard">
+                <option value="" disabled selected>Select one</option>
+                <option>Social media</option>
+                <option>Friend or family</option>
+                <option>Speech therapist</option>
+                <option>Online search</option>
+                <option>NHS or healthcare professional</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Child age + Who for -->
+          <div class="frow">
+            <div class="fg">
+              <label for="f-age">Child's age range *</label>
+              <select id="f-age" required>
+                <option value="" disabled selected>Select age range</option>
+                <option>Under 3 years</option>
+                <option>3–5 years</option>
+                <option>6–8 years</option>
+                <option>9–12 years</option>
+                <option>13+ years</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="f-who">Who is the app for?</label>
+              <select id="f-who">
+                <option value="" disabled selected>Select one</option>
+                <option>My child (parent / carer)</option>
+                <option>A student (teacher / TA)</option>
+                <option>A patient (professional)</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="div"></div>
+
+          <!-- Support status -->
+          <div class="fg">
+            <label>Current support status</label>
+            <div class="rg">
+              <label class="ri"><input type="radio" name="support" value="waiting"> Waiting for NHS support</label>
+              <label class="ri"><input type="radio" name="support" value="nhs"> Currently receiving NHS support</label>
+              <label class="ri"><input type="radio" name="support" value="private"> Currently receiving private support</label>
+              <label class="ri"><input type="radio" name="support" value="none"> Not currently receiving support</label>
+            </div>
+          </div>
+
+          <div class="div"></div>
+
+          <!-- Open concern -->
+          <div class="fg">
+            <label for="f-concern">What concerns you most about your child's speech? <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+            <textarea id="f-concern" placeholder="Share anything you'd like us to know — this helps us build the right tools for families like yours."></textarea>
+          </div>
+
+          <!-- Optional checkboxes -->
+          <div class="fg">
+            <label style="margin-bottom:9px;">Optional</label>
+            <label class="ci"><input type="checkbox" id="f-fb"> I'd be happy to give feedback during the early access period</label>
+            <label class="ci"><input type="checkbox" id="f-local"> I don't feel there is enough speech support available locally</label>
+          </div>
+
+          <button class="sub-btn" onclick="handleSubmit()">Request Early Access →</button>
+          <p class="fnote">No spam. No credit card. We'll be in touch when your spot is ready. &nbsp;·&nbsp; <a href="#privacy">Privacy policy</a></p>
+        </div>
+
+        <!-- Success state -->
+        <div class="success" id="success-state">
+          <div class="si">🎉</div>
+          <h3>You're on the list!</h3>
+          <p>Thank you for joining SoundSteps early access.<br>We'll be in touch very soon with your next steps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     FOOTER
+     ====================================================== -->
+<footer id="privacy" role="contentinfo">
+  <div class="ft-in">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <div class="ft-logo">Sound<span>Steps</span></div>
+        <p>A parent-led speech practice tool helping families support their child's development at home — alongside professional care.</p>
+        <div class="priv">🔒 Your data is safe — never sold, never shared</div>
+      </div>
+      <div class="ft-col">
+        <h4>Contact</h4>
+        <a href="/cdn-cgi/l/email-protection#5139343d3d3e11223e243f3522253421227f323e7f243a"><span class="__cf_email__" data-cfemail="a7cfc2cbcbc8e7d4c8d2c9c3d4d3c2d7d489c4c889d2cc">[email&#160;protected]</span></a>
+        <p>We aim to respond within 48 hours.</p>
+        <p style="margin-top:10px;">Press &amp; partnerships:<br><a href="/cdn-cgi/l/email-protection#fa8a9b888e949f888992938a89ba89958f949e898e9f8a89d49995d48f91"><span class="__cf_email__" data-cfemail="22524350564c4750514a4b525162514d574c4651564752510c414d0c5749">[email&#160;protected]</span></a></p>
+      </div>
+      <div class="ft-col">
+        <h4>Legal &amp; Privacy</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Policy</a>
+        <p style="margin-top:10px;">SoundSteps is a UK-based company.<br>Registered in England and Wales.</p>
+        <p>Company No: [Registration pending]</p>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2025 SoundSteps Ltd. All rights reserved.</span>
+      <span>Built with ❤️ by parents · UK-based</span>
+      <span><a href="#">Privacy</a> · <a href="#">Terms</a> · Supporting families practising speech at home</span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll reveal
+  const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); }), {threshold:0.1});
+  document.querySelectorAll('.rev').forEach(el => obs.observe(el));
+  window.addEventListener('load', () => { document.querySelectorAll('.hero .rev').forEach(el => el.classList.add('on')); });
+
+  // Form
+  function handleSubmit() {
+    const n = document.getElementById('f-name').value.trim();
+    const e = document.getElementById('f-email').value.trim();
+    const a = document.getElementById('f-age').value;
+    if (!n) { hl('f-name');  return; }
+    if (!e) { hl('f-email'); return; }
+    if (!a) { hl('f-age');   return; }
+    const data = {
+      name:n, email:e, age:a,
+      location: document.getElementById('f-loc').value,
+      heard:    document.getElementById('f-heard').value,
+      who:      document.getElementById('f-who').value,
+      support:  document.querySelector('input[name="support"]:checked')?.value || '',
+      concern:  document.getElementById('f-concern').value,
+      feedback: document.getElementById('f-fb').checked,
+      local:    document.getElementById('f-local').checked,
+    };
+    console.log('SoundSteps signup:', data);
+    if(typeof gtag!=='undefined') gtag('event','early_access_signup',{event_category:'conversion'});
+    document.getElementById('main-form').style.display = 'none';
+    document.getElementById('success-state').style.display = 'block';
+  }
+  function hl(id) {
+    const el = document.getElementById(id);
+    el.focus(); el.style.borderColor='var(--terra)'; el.style.boxShadow='0 0 0 3px rgba(201,107,63,.15)';
+    setTimeout(()=>{ el.style.borderColor=''; el.style.boxShadow=''; }, 2500);
+  }
+
+  // ---- Hero mock card interactivity ----
+  const mockWords = [
+    { sound:'TH', word:'Thunder',   ph:'/ˈθʌn.də/',    done:3 },
+    { sound:'TH', word:'Thirteen',  ph:'/ˌθɜː.ˈtiːn/', done:4 },
+    { sound:'TH', word:'Throne',    ph:'/θrəʊn/',       done:5 },
+    { sound:'TH', word:'Thirsty',   ph:'/ˈθɜː.sti/',   done:1 },
+    { sound:'S',  word:'Sunshine',  ph:'/ˈsʌn.ʃaɪn/',  done:2 },
+    { sound:'S',  word:'Starfish',  ph:'/ˈstɑː.fɪʃ/',  done:3 },
+  ];
+  let mockIdx = 0;
+
+  function renderMock(shake) {
+    const w = mockWords[mockIdx];
+    const card = document.querySelector('.mock');
+    if (shake) {
+      card.style.transition = 'transform .08s';
+      card.style.transform  = 'translateX(-7px)';
+      setTimeout(()=>{ card.style.transform='translateX(6px)'; },90);
+      setTimeout(()=>{ card.style.transform='translateX(0)'; },180);
+    } else {
+      card.style.transition = 'opacity .15s';
+      card.style.opacity = '0.4';
+      setTimeout(()=>{ card.style.opacity='1'; },180);
+    }
+    document.getElementById('mock-lbl').textContent  = 'Today\'s sound: "'+w.sound+'"';
+    document.getElementById('mock-word').textContent = w.word;
+    document.getElementById('mock-ph').textContent   = w.ph;
+    const total=5, done=w.done;
+    let html='';
+    for(let i=0;i<total;i++){
+      if(i<done-1)       html+='<div class="pip d"></div>';
+      else if(i===done-1) html+='<div class="pip a"></div>';
+      else                html+='<div class="pip"></div>';
+    }
+    document.getElementById('mock-pips').innerHTML=html;
+    document.getElementById('mock-badge-txt').textContent='Word '+done+' of '+total;
+  }
+
+  function mockWellDone() {
+    mockIdx=(mockIdx+1)%mockWords.length;
+    renderMock(false);
+  }
+  function mockTryAgain() {
+    renderMock(true);
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',function(ev){
+      const t=document.querySelector(this.getAttribute('href'));
+      if(t){ev.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+  });
+</script>
+</body>
+</html>
